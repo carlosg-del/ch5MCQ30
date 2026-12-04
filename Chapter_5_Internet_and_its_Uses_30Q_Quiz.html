@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 5 – The Internet and its uses | IGCSE Computer Science</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#d9e0ea;--paper:#f4f6fa;--blue:#2457a7;--blue2:#eaf1ff;--green:#16794b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif}
+header{background:#172b4d;color:white;padding:28px 20px}header .wrap,main{max-width:900px;margin:auto}
+.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;color:#c8d8f5;font-weight:700}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:7px 0}
+header p{margin:8px 0 0;color:#dce6f6}
+main{padding:22px 16px 60px}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.progress-wrap{height:8px;background:#e0e6ef;border-radius:20px;overflow:hidden;margin:10px 0 18px}
+#progress{height:100%;width:0;background:var(--blue);transition:width .2s}
+.panel,.question{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 2px 8px #17203308}
+.panel h2{font-size:1.05rem;margin:0 0 8px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.stat strong{color:var(--ink)}
+.question{padding:22px}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.qnum{font-weight:800;color:var(--blue)}
+.topic{font-size:.78rem;color:#475467;background:#f0f3f8;border-radius:20px;padding:4px 10px}
+.prompt{font-size:1.08rem;font-weight:650;margin:0 0 16px}
+.options{display:grid;gap:9px}
+.option{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;transition:.15s}
+.option:hover{border-color:#8aa8dc;background:#f8faff}
+.option input{margin-top:5px;accent-color:var(--blue);flex:0 0 auto}
+.option.selected{border-color:var(--blue);background:var(--blue2)}
+.option.correct{border-color:#42a879;background:#edfaf3}
+.option.incorrect{border-color:#e58b83;background:#fff1f0}
+.feedback{display:none;margin-top:14px;padding:12px 14px;border-radius:9px;font-size:.94rem}
+.feedback.show{display:block}.feedback.good{background:#edfaf3;color:#135c3a}.feedback.bad{background:#fff1f0;color:#8e2018}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{border:0;border-radius:9px;padding:11px 17px;font-weight:700;font-size:.95rem;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e9edf4;color:#24324a}.primary:disabled{opacity:.45;cursor:not-allowed}
+#results{display:none}.result-score{font-size:2.2rem;font-weight:800;color:var(--blue)}
+.review-item{border-top:1px solid var(--line);padding:12px 0}.review-item strong{display:block}
+.small{color:var(--muted);font-size:.88rem}
+@media print{body{background:white}header{background:white;color:black;padding:10px 0}header p,.kicker{color:#333}.controls,.progress-wrap,.topline button{display:none!important}.panel,.question{box-shadow:none;break-inside:avoid}.feedback{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="kicker">Cambridge IGCSE Computer Science · Chapter quiz</div><h1>Chapter 5: The Internet and its uses</h1><p>30 exam-style multiple-choice questions · based on the chapter content and exam-style question themes</p></div></header>
+<main>
+<section class="panel">
+<h2>How to use this quiz</h2>
+<p>Choose the <b>best answer</b> for each question. The distractors are designed around common misunderstandings, so read the wording and units carefully. Submit when you have answered all 30 questions to see your score and explanations.</p>
+<div class="stats"><span class="stat">Questions: <strong>30</strong></span><span class="stat">Suggested time: <strong>30–40 minutes</strong></span><span class="stat">Scoring: <strong>1 mark each</strong></span></div>
+</section>
+<div class="topline"><div><b id="counter">Question 1 of 30</b> <span class="small" id="answered">· 0 answered</span></div><button class="secondary" onclick="window.print()">Print</button></div>
+<div class="progress-wrap"><div id="progress"></div></div>
+<div id="quiz"></div>
+<div class="controls"><button class="secondary" id="prev">Previous</button><button class="primary" id="next">Next question</button><button class="primary" id="submit" style="display:none">Submit quiz</button></div>
+<section class="panel" id="results">
+<h2>Quiz results</h2><div class="result-score" id="score"></div><p id="comment"></p>
+<div class="controls"><button class="primary" onclick="sendReport()">Submit performance report by email</button><button class="secondary" onclick="restart()">Try again</button><button class="secondary" onclick="window.print()">Print results</button></div><p class="small">The email will open in Gmail with your score and answer-by-answer report ready to send.</p>
+<h2>Answer review</h2><div id="review"></div>
+</section>
+</main>
+<script>
+const questions = [{"topic": "Internet vs WWW", "q": "Which statement correctly distinguishes the internet from the World Wide Web?", "opts": ["The internet is a collection of interconnected networks; the WWW is a collection of web pages accessed using it", "The internet is a collection of web pages; the WWW is the hardware connecting networks", "The internet and WWW are two names for the same collection of websites while leaving the browser and web server with no role in the process", "The WWW transfers email, while the internet is used only to display web pages"], "a": 0, "why": "The internet is the worldwide network infrastructure. The WWW is a service that uses the internet to access linked web pages."}, {"topic": "Internet vs WWW", "q": "Which activity uses the internet but does not necessarily use the World Wide Web?", "opts": ["Following a hyperlink to another website", "Sending an email using an email application", "Viewing an HTML page hosted on a web server", "Opening a web page using a browser while leaving the browser and web server with no role in the process"], "a": 1, "why": "Email is an internet service, but it is not itself part of the World Wide Web."}, {"topic": "URLs", "q": "In a URL, what does the protocol identify?", "opts": ["The file size of the page being requested while leaving the browser and web server with no role in the process", "The physical location of the user's computer", "The rules used to transfer data between the browser and web server", "The name of the person who created the web page"], "a": 2, "why": "The protocol part of a URL is commonly HTTP or HTTPS and specifies the rules for communication."}, {"topic": "URLs", "q": "Which part of the URL https://www.example.org/shop/item.html identifies the protocol?", "opts": ["www.example.org", "/shop/", "item.html", "https"], "a": 3, "why": "The protocol appears before ://. In this example it is HTTPS."}, {"topic": "HTTP and HTTPS", "q": "What is the main purpose of HTTPS compared with HTTP?", "opts": ["It provides a more secure transfer of data, using security such as SSL/TLS", "It converts all website content into HTML before the browser receives it", "It prevents users from accessing websites unless they have an account", "It makes every website load faster by removing the need for a web server"], "a": 0, "why": "HTTPS uses security protocols such as SSL/TLS to encrypt data sent between browser and website."}, {"topic": "Web browsers", "q": "What does a web browser do when it receives HTML from a website?", "opts": ["It checks the HTML for viruses and deletes any unfamiliar tags", "It translates the HTML and displays the resulting page to the user", "It converts the HTML into an IP address and stores it in DNS", "It sends the HTML to the router so that it can be converted into HTTP"], "a": 1, "why": "A browser interprets HTML and renders the page, including text, images and other media."}, {"topic": "Web browsers", "q": "A user wants to return to a website regularly without typing its URL. Which browser feature is most appropriate?", "opts": ["Cache while leaving the browser and web server with no role in the process", "History", "Bookmark or favourite", "Session cookie"], "a": 2, "why": "Bookmarks store links to pages so the user can return to them easily."}, {"topic": "Cache", "q": "Why might a browser store files in its cache?", "opts": ["To encrypt every password entered into a web form", "To replace the web server when it is unavailable", "To assign a permanent IP address to the website while leaving the browser and web server with no role in the process", "To retain a local copy of website resources so pages can load more quickly on a later visit"], "a": 3, "why": "A cache stores copies of resources such as images and page files, reducing the need to download them again."}, {"topic": "DNS", "q": "A user enters a domain name into a browser. What is the role of DNS?", "opts": ["It converts the domain name into the corresponding IP address", "It converts the website's HTML into a format understood by the monitor", "It encrypts the web page before it is sent to the user", "It checks whether the website contains malicious code"], "a": 0, "why": "DNS looks up the IP address associated with a domain name so the browser can contact the web server."}, {"topic": "Web page retrieval", "q": "Which sequence best describes locating a website after a user enters its URL?", "opts": ["Web server asks the browser for its IP address, then DNS displays the page", "Browser asks DNS for the IP address, then sends a request to the web server", "Browser downloads the page first, then asks DNS to identify the website", "DNS translates the HTML into an IP address, then the browser sends it to the router"], "a": 1, "why": "DNS resolves the domain name to an IP address. The browser can then send a request to the web server."}, {"topic": "Web page retrieval", "q": "What is the function of a web server in the retrieval of a web page?", "opts": ["It provides the browser with a list of all cookies stored on the device", "It interprets HTML and displays the page on the user's screen", "It stores website files and sends requested resources to a browser", "It converts every domain name into a MAC address"], "a": 2, "why": "The web server hosts website files and responds to requests from browsers. The browser interprets and displays the returned content."}, {"topic": "HTML", "q": "What is HTML primarily used for in a web page?", "opts": ["Converting a domain name into a physical server location", "Assigning IP addresses to devices accessing the page", "Encrypting data sent between the browser and web server", "Defining the structure and content of the page"], "a": 3, "why": "HTML is the markup language used to structure web page content."}, {"topic": "Cookies", "q": "What is a cookie in the context of web browsing?", "opts": ["A small file or piece of data stored by a browser for a website", "A program that translates HTML into a web page", "A security certificate that proves a website owns a domain", "A file containing the IP addresses of all internet users"], "a": 0, "why": "Cookies are small data files stored by the browser and used by websites to remember information."}, {"topic": "Cookies", "q": "Which statement best describes a session cookie?", "opts": ["It is used only to encrypt financial transactions", "It is normally deleted when the browser session ends", "It stores the complete HTML code for every website visited", "It is stored permanently and remains after the browser is closed"], "a": 1, "why": "A session cookie is temporary and is normally removed when the browser session ends."}, {"topic": "Cookies", "q": "Which is a typical use of a persistent cookie?", "opts": ["Encrypting every packet sent over the internet", "Converting a URL into an IP address while leaving the browser and web server with no role in the process", "Remembering a user's preferences or login details between visits", "Preventing all malware from being downloaded"], "a": 2, "why": "Persistent cookies remain between browser sessions and can remember preferences, login information or shopping-cart contents."}, {"topic": "Cookies", "q": "A user clears their browser cookies but keeps their browsing history. What is most likely to happen?", "opts": ["The user's IP address is permanently deleted from DNS servers", "All files stored on every website they have visited are deleted", "The browser can no longer interpret HTML while leaving the browser and web server with no role in the process", "Saved website preferences stored in cookies may be lost, but the history may remain"], "a": 3, "why": "Cookies and browsing history are separate browser data. Clearing cookies does not necessarily clear the history."}, {"topic": "Digital currency", "q": "Which statement best describes digital currency?", "opts": ["Currency that exists electronically and can be used to make digital transactions", "Money that can only be transferred using a physical cheque", "A website cookie that stores a user's payment preferences while leaving the browser and web server with no role in the process", "Any banknote that has been photographed and stored on a computer"], "a": 0, "why": "Digital currency is held and transferred electronically rather than as physical notes or coins."}, {"topic": "Blockchain", "q": "What is a blockchain in the context of digital currency?", "opts": ["A type of cookie that remembers previous payments", "A distributed record of transactions organised into linked blocks", "A central database controlled by one web browser", "A method of converting a website URL into an IP address"], "a": 1, "why": "Blockchain records transactions in blocks that are linked together, forming a distributed ledger."}, {"topic": "Blockchain", "q": "Why are blocks in a blockchain linked using cryptographic hashes?", "opts": ["It allows the blockchain to store more website images in a browser cache", "It ensures every transaction is kept secret from all participants", "Changing data in an earlier block affects its hash and can make the chain alteration detectable", "It removes the need for computers to communicate over a network while leaving the browser and web server with no role in the process"], "a": 2, "why": "Each block includes a hash linked to the previous block. Altering earlier data changes the hash and disrupts the chain."}, {"topic": "Blockchain", "q": "Which statement about a public blockchain is most accurate?", "opts": ["Every transaction is stored as a cookie on the user's device", "The ledger is a single editable file stored on the website owner's computer", "Only one bank can view the ledger and approve every transaction", "Copies of the ledger can be held by multiple participants in the network"], "a": 3, "why": "A blockchain is distributed, with participants maintaining copies of the transaction ledger."}, {"topic": "Cyber security threats", "q": "What is spyware designed to do?", "opts": ["Secretly collect information about a user and send it to another party", "Create a secure backup of a user's documents while leaving the browser and web server with no role in the process", "Repair damaged files by restoring their original contents", "Prevent unauthorised network traffic by filtering packets"], "a": 0, "why": "Spyware secretly monitors activity or collects information and may transmit it to another party."}, {"topic": "Cyber security threats", "q": "A cybercriminal sends an email pretending to be from a bank and asks the recipient to follow a link and enter account details. What is this an example of?", "opts": ["Defragmentation", "Phishing", "Two-factor authentication", "Data compression"], "a": 1, "why": "Phishing uses deceptive messages and websites to trick users into revealing personal or financial information."}, {"topic": "Social engineering", "q": "What is social engineering?", "opts": ["Using a firewall to filter incoming network traffic", "Encrypting a file so that only its owner can read it", "Manipulating people into revealing information or breaking normal security procedures", "Using algorithms to compress website images while leaving the browser and web server with no role in the process"], "a": 2, "why": "Social engineering exploits human behaviour rather than relying only on technical weaknesses."}, {"topic": "Malware", "q": "Which statement correctly distinguishes a worm from a virus?", "opts": ["A virus is a hardware fault, whereas a worm is a software update", "A worm is always harmless, whereas a virus always deletes files while leaving the browser and web server with no role in the process", "A virus spreads only through email, whereas a worm spreads only through websites", "A worm can self-replicate and spread across networks without attaching itself to a host file"], "a": 3, "why": "A worm is able to replicate and spread independently, while a virus typically attaches itself to a host file or program."}, {"topic": "Malware", "q": "What does ransomware typically do?", "opts": ["It encrypts a user's data and demands payment to restore access", "It monitors keyboard input and secretly records passwords only", "It displays unwanted adverts without changing access to files", "It blocks network traffic by sending repeated requests to a server"], "a": 0, "why": "Ransomware encrypts data or otherwise prevents access and demands a ransom."}, {"topic": "Firewalls", "q": "How does a firewall help protect a computer or network?", "opts": ["It converts passwords into biometric data", "It monitors and filters incoming and outgoing network traffic according to rules", "It stores copies of all website pages so they can be viewed offline", "It automatically repairs every infected file on the computer"], "a": 1, "why": "A firewall controls network traffic and can block connections that do not meet its security rules."}, {"topic": "Authentication", "q": "Which option is an example of two-factor authentication?", "opts": ["Entering a username and selecting a favourite website while leaving the browser and web server with no role in the process", "Entering the same password twice into two different boxes", "Entering a password and then entering a one-time code sent to a registered phone", "Using two different passwords that are both known to the user"], "a": 2, "why": "Two-factor authentication uses two different types of evidence, such as something known and something possessed."}, {"topic": "Biometrics", "q": "Why can fingerprint recognition be used as a form of authentication?", "opts": ["It checks the user's password against a list of common passwords", "It assigns a different IP address to each fingerprint while leaving the browser and web server with no role in the process", "It encrypts the user's files using a key stored in a cookie", "It uses a characteristic of the user that is difficult for another person to reproduce exactly"], "a": 3, "why": "Fingerprint recognition uses a biometric characteristic: something the user is."}, {"topic": "SSL/TLS certificates", "q": "What is the purpose of a website's SSL/TLS certificate?", "opts": ["To help authenticate the website so the browser can establish a secure connection", "To store the user's browsing history on the web server", "To guarantee that the website cannot be attacked by malware", "To prove that the website's content is accurate and free from errors"], "a": 0, "why": "A certificate helps the browser verify the website's identity. It supports the establishment of an encrypted connection."}, {"topic": "Cyber security", "q": "A company wants to reduce the risk of staff giving away login details after receiving deceptive emails. Which measure most directly addresses this risk?", "opts": ["Clearing the browser cache at the end of each working day", "Training staff to recognise suspicious messages and verify unexpected requests", "Increasing the screen resolution on every workstation while leaving the browser and web server with no role in the process", "Replacing all web browsers with a spreadsheet application"], "a": 1, "why": "User awareness and training help staff recognise phishing and social engineering attempts."}];
+let order = questions.map((_,i)=>i), current=0, answers={}, submitted=false;
+function shuffleOptions(q){
+  const items=q.opts.map((t,i)=>({text:t,correct:i===q.a}));
+  // A deterministic per-question rotation gives a varied, balanced answer position.
+  const shift=[2, 0, 3, 1, 1, 3, 0, 2, 3, 1, 2, 0, 1, 3, 0, 2, 3, 1, 0, 2, 1, 3, 2, 0, 3, 1, 2, 0, 1, 3][q.index];
+  return items.slice(shift).concat(items.slice(0,shift));
+}
+function render(){
+ const q=questions[order[current]]; q.index=order[current];
+ document.getElementById('counter').textContent=`Question ${current+1} of ${questions.length}`;
+ document.getElementById('answered').textContent=`· ${Object.keys(answers).length} answered`;
+ document.getElementById('progress').style.width=`${(Object.keys(answers).length/questions.length)*100}%`;
+ const opts=shuffleOptions(q);
+ const letters=['A','B','C','D'];
+ document.getElementById('quiz').innerHTML=`<section class="question"><div class="qhead"><span class="qnum">QUESTION ${current+1}</span><span class="topic">${q.topic}</span></div><p class="prompt">${q.q}</p><div class="options">${opts.map((o,i)=>`<label class="option ${answers[order[current]]===o.text?'selected':''}"><input type="radio" name="answer" value="${esc(o.text)}" ${answers[order[current]]===o.text?'checked':''}><span><b>${letters[i]}.</b> ${esc(o.text)}</span></label>`).join('')}</div></section>`;
+ document.querySelectorAll('input[name="answer"]').forEach(el=>el.addEventListener('change',e=>{answers[order[current]]=e.target.value;render()}));
+ document.getElementById('prev').disabled=current===0;
+ document.getElementById('next').style.display=current===questions.length-1?'none':'inline-block';
+ document.getElementById('submit').style.display=current===questions.length-1?'inline-block':'none';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('prev').onclick=()=>{if(current>0){current--;render()}};
+document.getElementById('next').onclick=()=>{if(current<questions.length-1){current++;render()}};
+document.getElementById('submit').onclick=()=>{
+ if(Object.keys(answers).length<questions.length){if(!confirm(`You have answered ${Object.keys(answers).length} of ${questions.length}. Submit anyway?`))return;}
+ submitted=true;showResults();
+};
+function showResults(){
+ let score=0; const review=[];
+ questions.forEach((q,i)=>{
+   const correct=q.opts[q.a], chosen=answers[i];
+   if(chosen===correct)score++;
+   review.push(`<div class="review-item"><strong>${i+1}. ${esc(q.q)}</strong><div class="small">Your answer: ${chosen?esc(chosen):'Not answered'}</div><div class="small">Correct answer: <b>${esc(correct)}</b></div><p>${esc(q.why)}</p></div>`);
+ });
+ document.getElementById('quiz').style.display='none';
+ document.querySelector('.controls').style.display='none';
+ document.querySelector('.topline').style.display='none';
+ document.querySelector('.progress-wrap').style.display='none';
+ document.getElementById('results').style.display='block';
+ document.getElementById('score').textContent=`${score} / ${questions.length} (${Math.round(score/questions.length*100)}%)`;
+ document.getElementById('comment').textContent=score>=26?'Excellent work. You have a very secure grasp of this chapter.':score>=22?'Strong result. Review the explanations for the questions you missed.':score>=17?'A sound start, but revisit the topics where you lost marks before attempting the quiz again.':'Use the answer explanations to identify gaps, then revise the chapter and try again.';
+ document.getElementById('review').innerHTML=review.join('');
+}
+function sendReport(){
+ const total=questions.length;
+ let score=0;
+ const topicTotals={}, topicCorrect={};
+ const lines=[];
+ questions.forEach((q,i)=>{
+   const topic=q.topic;
+   topicTotals[topic]=(topicTotals[topic]||0)+1;
+   const correct=q.opts[q.a], chosen=answers[i];
+   if(chosen===correct){score++;topicCorrect[topic]=(topicCorrect[topic]||0)+1;}
+   lines.push(`${i+1}. ${q.topic}\nYour answer: ${chosen||"Not answered"}\nCorrect answer: ${correct}\n${chosen===correct?"Result: Correct":"Result: Incorrect / unanswered"}\n`);
+ });
+ const pct=Math.round(score/total*100);
+ const topicLines=Object.keys(topicTotals).map(t=>`${t}: ${topicCorrect[t]||0}/${topicTotals[t]}`).join("\n");
+ const body=[
+   "Chapter 5: The Internet and its uses – Quiz Performance Report",
+   `Date: ${new Date().toLocaleString()}`,
+   `Score: ${score}/${total} (${pct}%)`,
+   "",
+   "TOPIC BREAKDOWN",
+   topicLines,
+   "",
+   "QUESTION-BY--QUESTION REPORT",
+   ...lines,
+   "Generated by the Chapter 5 IGCSE Computer Science quiz."
+ ].join("\n");
+ const subject=`IGCSE Computer Science Chapter 5 Quiz – ${score}/${total} (${pct}%)`;
+ const url="https://mail.google.com/mail/?view=cm&fs=1&to=carlosg%40sunwayeducation.info&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+ window.open(url,"_blank","noopener");
+}
+function restart(){answers={};current=0;submitted=false;document.getElementById('results').style.display='none';document.getElementById('quiz').style.display='block';document.querySelector('.controls').style.display='flex';document.querySelector('.topline').style.display='flex';document.querySelector('.progress-wrap').style.display='block';render();window.scrollTo(0,0);}
+render();
+</script>
+</body></html>
